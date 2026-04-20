@@ -1,0 +1,51 @@
+# Default hyperparameters for all models.
+# These are used by train.py when no CLI override is provided.
+
+data:
+  sequence_length: 72      # Input context window (hours)
+  predict_steps: 24        # Forecast horizon (hours)
+  test_size: 0.2
+
+training:
+  batch_size: 128
+  epochs: 100
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  clip_grad: 0.5
+  patience: 4              # Early stopping patience
+
+models:
+  cnn_transformer:          # Best model
+    d_model: 256
+    nhead: 8
+    num_layers: 3
+    dropout: 0.1
+    cnn_channels: 128
+    kernel_size: 3
+
+  cnn_transformer_sparse:   # Memory-efficient variant
+    d_model: 256
+    nhead: 8
+    num_layers: 3
+    dropout: 0.1
+    cnn_channels: 128
+    kernel_size: 3
+    window_size: 24
+
+  sparse_transformer:
+    d_model: 128
+    nhead: 8
+    num_layers: 3
+    dropout: 0.2
+    window_size: 24
+
+  base_transformer:
+    d_model: 128
+    nhead: 8
+    num_layers: 2
+    dropout: 0.22
+
+  lstm:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2

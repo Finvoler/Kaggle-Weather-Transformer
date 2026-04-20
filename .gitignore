@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data — do NOT commit the raw CSV (too large / Kaggle ToS)
+*.csv
+data/raw/
+
+# Model checkpoints
+checkpoints/
+*.pth
+*.pt
+
+# Output plots
+outputs/
+
+# Environment
+.env
+*.env
+venv/
+env/
+.venv/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
